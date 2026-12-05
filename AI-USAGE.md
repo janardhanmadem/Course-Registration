@@ -1,6 +1,87 @@
 # AI Usage Record
 
-Date: 2026-12-05. Tool: Claude Code (Claude Sonnet 5.5) in VS Code. Exact prompt text beyond what is quoted below was not otherwise recorded.
+Date: 2026-12-05. Tool: Claude Code (Claude Sonnet 5.5) in VS Code. The owner's prompts are quoted exactly in the Prompt log below; the AI's responses are summarized, not reproduced verbatim.
+
+## Candid statement: what the AI did and what the owner did
+
+**AI contribution (Claude Code, Claude Sonnet 5.5).** The AI wrote all of the source code, tests and documents in this repository, including this file. Part A (the core engine) was implemented from the owner's `IMPLEMENTATION-PLAN.md` together with the project's `CLAUDE.md` rules. Part B (the optional assistant) was implemented afterwards from the same plan's Stage B section.
+
+**Owner contribution (evidenced in the prompt log below).**
+- Supplied the plan and the assessment brief, and directed each step.
+- Set requirements: Python 3.12, Groq as the LLM provider, the owner GitHub account for pushing, and "make sure keys should not be committed".
+- Ran the programs by hand and pasted the results. This found real defects the AI's tests had not caught (see Manual-test findings).
+- Requested the interactive CLI, its prompts, the command table, and the documentation updates.
+
+**Process deviations to disclose.**
+- `CLAUDE.md` says to run the Part A prompt files one at a time with a review after each. That was not done: the first prompt ("implement the implemetation plan") asked for the whole plan at once, so Part A was built in a single pass and reviewed afterwards.
+- `IMPLEMENTATION-PLAN.md` proposed FastAPI; the AI did not build it because `CLAUDE.md` puts web frameworks out of scope. The owner did not make that call.
+- The AI's own reviews (Activities 2 and 3) are AI self-review, not independent human review.
+
+**Defects introduced by the AI and caught by running the code.** Three AI edits corrupted files: the command-table edit in `cli.py` and the prompt edit in `llm.py` each left an unterminated string (a `SyntaxError`), and an `AI-USAGE.md` rewrite truncated the file to 0 bytes. Each was found by running the code or reading the file and was fixed before the next step. The AI's first concurrency tests also could not detect a missing lock (shown by removing the lock) and were rewritten.
+
+**Not recorded / not claimed.** Whether the owner read the source files line by line is **not recorded here**, and no such review is claimed. Who wrote `IMPLEMENTATION-PLAN.md`, and whether an AI helped draft it, is **not recorded here**. The owner should add either fact only if it is true.
+
+## Manual-test findings (owner ran the programs; AI fixed)
+
+| Owner observation (pasted terminal output) | Resulting change |
+|---|---|
+| `status` did not show which course was enrolled | `status` prints the course name; messages include `[CS101 / learner]` (CLI follow-ups not logged as separate activities) |
+| The PREREQUISITE_NOT_MET message did not name the missing course | Message now names the missing prerequisites |
+| `add_learner` did not list the available prerequisites | Course and prerequisite list shown; unknown prerequisites rejected |
+| The command list was not a proper table | Aligned help table |
+| `enroll` asked for a course without listing courses | Course list shown before the `Course:` prompt |
+| `drop alice` printed the help table | Partial commands now ask only for the missing value (Activity 6) |
+| Part B: "SHOW ME COURSES I ENROLLED" refused | Classifier prompt rewritten (Activity 4) |
+| Part B: "show me list of courses" refused | Mapped to course status (Activity 5) |
+
+## Prompt log (exact user prompts, in order)
+
+Quoted exactly as sent, spelling mistakes included. Prompts that only pasted terminal output, or asked to re-run tests or update a document, are summarized in brackets. The full session transcript is the complete record; this log is not a complete transcript.
+
+1. `implement the implemetation plan`
+2. `use 3.12`
+3. `review part a`
+4. `yes, fix all of those and record the review`
+5. `help how to test it manually`
+6. `what value do i need to enter in terminal`
+7. `please provide in the termial what have to enter by user`
+8. [pasted a Python `SyntaxError` from typing `enroll alice` into the plain Python REPL]
+9. `my question is which subject he enrolled` [with pasted CLI output]
+10. `can you ask course also to enroll`
+11. `it was not showing which subject enrolled` [with pasted `status` output]
+12. `provide option to add leaner`
+13. `while add the person to waiting queue please check the pre-requiste completed or not if not please convey message to user.`
+14. `here show me prerequisite course as well.` [with pasted `PREREQUISITE_NOT_MET ... [CS101 / dave]` output]
+15. `in the commands list alert add to add_listener`
+16. `give example commads of each one`
+17. `i need example of each command :` [with pasted command list]
+18. `for this scenario give the list of prerequisites courses along the courses list so that user can give the prerequisites` [with pasted `add_learner` output]
+19. `update the README with the new CLI commands`
+20. `for this use case list down all the available courses and prequiste courses.` [with pasted `enroll` / `Course:` prompt]
+21. `not showing in a proper tabular format` [with pasted help text]
+22. `provide one more command to update the learner prerequiste course`
+23. `update the README with update_learner`
+24. `start part b and document seperately in Readme file about part b`
+25. `use implementation-paln.md file`
+26. `i will groq model`
+27. `i updated key in .env`
+28. `here is the .env file location: D:\charles\course_waitlist\src\.env`
+29. `can i test part b from cli ?`
+30. `BOT is not able to show the enrolled courses` [with pasted chat transcript]
+31. `bot should show list of courses which are available` [with pasted chat transcript]
+32. `run all tests for part A and part B`
+33. `how many users are their?`
+34. `when i click on drop then it has to ask course and after name of the learner` [with pasted `drop alice` output]
+35. `please verify D:\charles\course_waitlist\Course-Registration-AI-Assisted-Assessment.pdf is missing to submit?`
+36. `fix issue 2 in DESIGN.md`
+37. `for this Course-Registration-Rubric-Score.md file importance read form D:\charles\course_waitlist\Course-Registration-AI-Assisted-Assessment.pdf and create it and update the required information as requesting in the pdf.`
+38. `please use github repo for commiting the code - https://github.com/janardhanmadem/Course-Registration.git`
+39. `please make sure keys should not be commited`
+40. `Use the owner account`
+41. [asked to retry the push after signing in as the owner]
+42. [asked how to satisfy acceptance criterion 7, then asked for this update]
+
+Other prompts in the session were short requests to update `README.md` or `AI-USAGE.md` with a change just made, or to re-run all tests.
 
 ## Activity 1: implement Part A from the plan
 - **Prompt (user):** "implement the implemetation plan"; follow-up: "use 3.12".
