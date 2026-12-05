@@ -25,7 +25,7 @@ Date: 2026-12-05. Tool: Claude Code (Claude Sonnet 5.5) in VS Code. The owner's 
 
 | Owner observation (pasted terminal output) | Resulting change |
 |---|---|
-| `status` did not show which course was enrolled | `status` prints the course name; messages include `[CS101 / learner]` (CLI follow-ups not logged as separate activities) |
+| `status` did not show which course was enrolled | `status` prints the course name; messages include `[CS101 / learner]` (see Activity 7) |
 | The PREREQUISITE_NOT_MET message did not name the missing course | Message now names the missing prerequisites |
 | `add_learner` did not list the available prerequisites | Course and prerequisite list shown; unknown prerequisites rejected |
 | The command list was not a proper table | Aligned help table |
@@ -134,6 +134,25 @@ Other prompts in the session were short requests to update `README.md` or `AI-US
 - **Verification:** manual, by piping input through `python -m course_waitlist.cli interactive`: `drop` (asks both), `enroll alice` (asks course), `enroll CS101` (asks learner), `enroll CS101 carol` (asks nothing) and `drop alice` (asks course) gave the expected results, including `DROPPED_AND_PROMOTED`. `.venv\Scripts\python -m pytest -q` -> 63 passed; the CLI has no automated tests, so this change is not covered by them.
 - **Known quirk:** `drop cs101` (lowercase) is read as a learner name and returns `UNKNOWN_LEARNER`.
 - **Files:** src/course_waitlist/cli.py, README.md (command table and prompt table).
+
+## Activity 7: interactive CLI and message changes requested during manual testing
+- **Prompts (user):** the manual-test requests in the prompt log (items 9-23 and 34): show which course is enrolled, ask for the course, add a learner, check prerequisites and name the missing course, rename the command, show examples, list courses and prerequisites, a proper table, and an update-learner command.
+- **AI work:** `src/course_waitlist/cli.py` interactive mode and `src/course_waitlist/service.py` (prerequisite message).
+  - `status` prints the course name, seats available, enrolled learners and waitlist; `enroll` results end with `[course / learner]`.
+  - The `PREREQUISITE_NOT_MET` message now names the missing prerequisites (status code unchanged).
+  - `add_learner` (renamed from `add`) shows the course and prerequisite list, then asks for a name and completed prerequisites; it rejects unknown prerequisites, existing names and names with spaces.
+  - `update_learner` replaces a learner's completed prerequisites.
+  - `enroll` / `drop` show the course list before the `Course:` prompt; the help is an aligned table with examples.
+- **Decisions:**
+  - *Interpreted by the AI:* "add_listener" was read as `add_learner`; there are no listeners in the project.
+  - *Design choices by the AI, not specified by the owner and not yet reviewed by them:* `update_learner` replaces the list instead of adding to it; it refuses to remove a required prerequisite from an enrolled learner (to keep the "enrolled learners meet the prerequisites" invariant); unknown prerequisite names are rejected.
+  - *Rejected:* a real course catalog (out of scope in `CLAUDE.md`); only the single offering `CS101` exists.
+- **Verification:**
+  - Manual, by piping commands through `python -m course_waitlist.cli interactive`: valid and invalid names, unknown and lowercase prerequisites, an unknown learner, an enrolled learner losing a prerequisite (refused), and a waitlisted learner becoming ineligible (allowed, with a warning).
+  - Automated: one new test, `tests/test_enrollment.py::test_prerequisite_message_names_missing_prerequisites`; `.venv\Scripts\python -m pytest -q` -> 63 passed.
+  - **The CLI itself has no automated tests.**
+- **Limitations:** `add_learner` and `update_learner` write learner records straight to the repository, bypassing the service lock (single-user demo only); added learners are lost when the program exits.
+- **Files:** src/course_waitlist/cli.py, src/course_waitlist/service.py, tests/test_enrollment.py, README.md, DESIGN.md.
 
 ## Final test run
 - **Date:** 2026-12-05, from `d:\charles\course_waitlist`, Python 3.12.6 venv.
