@@ -13,7 +13,7 @@
 | 1 | Enrollment succeeds when capacity remains and prerequisites are met | Met | `tests/test_enrollment.py::test_enroll_when_capacity_available` |
 | 2 | When full, an eligible learner joins the waitlist once; duplicates create no duplicate records | Met | `test_waitlisted_when_full`, `test_duplicate_enrollment_and_waitlist` |
 | 3 | Drop opens a seat and promotes the earliest eligible waitlisted learner | Met | `tests/test_drop_and_promotion.py::test_drop_promotes_earliest_and_preserves_fifo` |
-| 4 | An ineligible learner is not enrolled or promoted; skip/retain policy applied consistently | Met | `test_ineligible_skipped_but_retained`, `test_all_ineligible_leaves_seat_open_and_queue_intact`, `test_stale_waitlist_entry_skipped_and_retained`, `test_prerequisite_failure_neither_enrolled_nor_waitlisted`; policy in `DESIGN.md` |
+| 4 | An ineligible learner is not enrolled or promoted; skip/retain policy applied consistently | Met | `test_ineligible_skipped_but_retained`, `test_all_ineligible_leaves_seat_open_and_queue_intact`, `test_stale_waitlist_entry_skipped_and_retained`, `test_prerequisite_failure_neither_enrolled_nor_waitlisted`; policy in `PART_A_DESIGN.md` |
 | 5 | Invalid requests and duplicate drops return clear results and do not corrupt state | Met | `tests/test_validation.py` (unknown offering/learner, empty/None/non-string IDs, not-enrolled, waitlisted-learner drop), `test_repeated_drop_does_not_mutate`; each asserts state unchanged |
 | 6 | Tests cover capacity, full, duplicates, FIFO, prerequisite failure, invalid/repeated drops; concurrency test where practical | Met | Tests above plus `tests/test_invariants.py::test_concurrent_last_seat`, `test_concurrent_drops_promote_once`, `test_random_operations_keep_invariants`. The concurrency tests were mutation-checked: with the lock removed they fail. "Preserve the starter's locking pattern" does not apply (no starter) |
 | 7 | AI used for at least one engineering activity, with prompts, summaries, accept/edit/reject decisions and verification recorded | Met | `AI-USAGE.md` has 7 logged activities, each with the prompt or trigger, an AI summary, accept/edit/reject decisions, files affected and verification evidence. It also holds a 42-entry prompt log (quoted exactly; entries that only pasted output or asked to re-run tests are summarized in brackets), a candid contribution statement and a table of the owner's manual-test findings. Activity 2 alone covers every element: prompt, findings, accepted decisions, and a mutation check showing the strengthened tests fail without the lock. Caveats: AI responses are summarized, not verbatim (the criterion allows a summary); the interactive CLI has no automated tests, only manual verification, which Activity 7 states |
@@ -23,10 +23,10 @@
 | Deliverable (from the PDF) | Status | Where |
 |---|---|---|
 | Runnable code and focused automated tests | Done | `src/course_waitlist/`, `tests/` |
-| Design specification (service boundary, data design, invariants, promotion rule, concurrency approach, assumptions, tradeoffs) | Done | `DESIGN.md` (kept in step with the code, including the added read-only query methods) |
+| Design specification (service boundary, data design, invariants, promotion rule, concurrency approach, assumptions, tradeoffs) | Done | `PART_A_DESIGN.md` (kept in step with the code, including the added read-only query methods) |
 | AI prompt and use record | Done, with limits above | `AI-USAGE.md` |
 | Brief setup and run instructions, including test commands | Done | `README.md` |
-| Concise limitations and follow-up risks | Done | `README.md` "Known limitations", `DESIGN.md` "Assumptions / tradeoffs" |
+| Concise limitations and follow-up risks | Done | `README.md` "Known limitations", `PART_A_DESIGN.md` "Assumptions / tradeoffs" |
 
 ## 3. Required assumptions (the PDF asks for them explicitly)
 
@@ -39,7 +39,7 @@
 | Expectation | Rating | Notes |
 |---|---|---|
 | Understand the supplied project first | N/A | No starter was supplied; the folder held only the plan and this PDF |
-| State prerequisite and waitlist assumptions | Met | Section 3; `DESIGN.md` |
+| State prerequisite and waitlist assumptions | Met | Section 3; `PART_A_DESIGN.md` |
 | Use AI, but independently review and verify its output | Partial | AI output was checked by tests and mutation checks. The AI's own self-review found real weaknesses (weak concurrency tests, a doc gap). The owner's manual runs found further defects that were then fixed (`AI-USAGE.md`, "Manual-test findings"). A line-by-line human review of the source is **not recorded** and is not claimed |
 | Be candid about what AI contributed and what was changed or rejected | Met | `AI-USAGE.md` records accepted/edited/rejected items, including two AI-introduced bugs it fixed |
 | No credentials or sensitive data in prompts or submitted records | **Action needed** | A real API key sits in `src/.env` (git-ignored but still on disk). Remove that file before packaging and consider rotating the key. No key appears in any other file |

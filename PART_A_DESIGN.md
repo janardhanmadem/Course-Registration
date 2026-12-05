@@ -1,4 +1,4 @@
-# Design (as implemented)
+# Part A Design (as implemented)
 
 ## Scope and boundary
 One offering, in-memory. `RegistrationService` (src/course_waitlist/service.py) holds all business rules; `InMemoryRepository` holds state only; `cli.py` is a scripted demo plus an interactive mode. Enrollment and drop rules live in the service, but the CLI's `add_learner` and `update_learner` commands write learner records through the repository directly (without the service lock), which is acceptable for a single-user demo. The optional Part B assistant is described separately in [PART_B_DESIGN.md](PART_B_DESIGN.md).

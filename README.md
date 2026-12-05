@@ -2,7 +2,13 @@
 
 A small in-memory Python engine for **one course offering**: enrollment, prerequisite checks, FIFO waitlist, drop, and promotion. No web server, database, or LLM. Part B (AI assistant) is not implemented.
 
-- Design: [DESIGN.md](DESIGN.md) · AI-assisted work record: [AI-USAGE.md](AI-USAGE.md)
+- Design: [PART_A_DESIGN.md](PART_A_DESIGN.md) · AI-assisted work record: [AI-USAGE.md](AI-USAGE.md)
+
+## How it works (animated workflow)
+
+The highlight moves through the steps of each request, and the dashed arrows show the direction of flow. Both diagrams are plain SVG files in [docs/](docs/), so they animate in the browser view of this README. If your viewer shows a still image, the steps are still readable.
+
+![Part A workflow: enroll, waitlist, drop and FIFO promotion](docs/workflow-part-a.svg)
 
 ## Setup (Python 3.12+)
 
@@ -84,6 +90,10 @@ Capacity 2, prerequisite `MATH1`. alice, bob enroll (`ENROLLED`); carol, erin ar
 A chat assistant (LangGraph + Groq LLM) that understands a learner's request and calls the Part A service. The LLM only classifies the intent; Part A decides eligibility, capacity, duplicates, order and promotion. Every enroll or drop is paused for explicit confirmation first. Replies are fixed templates built from Part A's result, so the model can't claim a success that didn't happen.
 
 **Supported requests:** check course status, check your eligibility, check your enrollment/waitlist position (no confirmation); enroll, drop (confirmation required).
+
+### Assistant workflow (animated)
+
+![Part B workflow: guardrails, LLM intent, confirmation, Part A, reply](docs/workflow-part-b.svg)
 
 ## Setup and run
 

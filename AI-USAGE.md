@@ -90,16 +90,16 @@ Other prompts in the session were short requests to update `README.md` or `AI-US
   - *Accepted:* Python-only core with no FastAPI or LangGraph, since CLAUDE.md puts them out of scope for Part A. The plan's separate PrerequisiteService/WaitlistService layers were **not** used; the logic lives in one service to stay small.
   - *Edited by user:* the initial `requires-python >=3.11` (only 3.11 was the default `python`) became `>=3.12` with a 3.12 venv.
   - *Not done:* Part B, pending Part A review.
-- **Files:** src/course_waitlist/*, tests/*, pyproject.toml, README.md, DESIGN.md.
+- **Files:** src/course_waitlist/*, tests/*, pyproject.toml, README.md, PART_A_DESIGN.md.
 - **Verification:** `.venv\Scripts\python -m pytest -q` -> 23 passed (0.15s) at the time of this activity. Demo run via `python -m course_waitlist.cli` showed the expected outcomes.
 
 ## Activity 2: critical review of Part A
 - **Prompt (user):** "review part a"; follow-up: "yes, fix all of those and record the review".
 - **AI findings:** (1) the concurrency tests were weak; (2) the repository's writes bypass the lock; (3) a learner removed while enrolled cannot drop; (4) waitlisted learners cannot leave the waitlist; (5) no test for a waitlisted learner's drop.
 - **Verification of finding 1:** replaced the lock with a no-op and ran `tests/test_invariants.py` three times; all passed, showing the tests could not detect a missing lock.
-- **Decisions:** *Accepted* all five. Fixed 1 by adding a repository subclass that sleeps in writes (`SlowRepository`); re-running the no-lock mutation now fails `test_concurrent_last_seat` and `test_concurrent_drops_promote_once` (2 failed, 1 passed). Added the test for 5. Documented 2, 3 and 4 in DESIGN.md and README.md instead of adding behavior, since the spec requires none.
+- **Decisions:** *Accepted* all five. Fixed 1 by adding a repository subclass that sleeps in writes (`SlowRepository`); re-running the no-lock mutation now fails `test_concurrent_last_seat` and `test_concurrent_drops_promote_once` (2 failed, 1 passed). Added the test for 5. Documented 2, 3 and 4 in PART_A_DESIGN.md and README.md instead of adding behavior, since the spec requires none.
 - **Evidence:** `.venv\Scripts\python -m pytest -q` -> 24 passed.
-- **Files:** tests/test_invariants.py, tests/test_validation.py, DESIGN.md, README.md.
+- **Files:** tests/test_invariants.py, tests/test_validation.py, PART_A_DESIGN.md, README.md.
 
 ## Activity 3: Part B (assistant) design and implementation
 - **Prompts (user):** "start part b and document seperately in Readme file about part b"; then "use implementation-paln.md file"; then "i will groq model".
@@ -152,7 +152,10 @@ Other prompts in the session were short requests to update `README.md` or `AI-US
   - Automated: one new test, `tests/test_enrollment.py::test_prerequisite_message_names_missing_prerequisites`; `.venv\Scripts\python -m pytest -q` -> 63 passed.
   - **The CLI itself has no automated tests.**
 - **Limitations:** `add_learner` and `update_learner` write learner records straight to the repository, bypassing the service lock (single-user demo only); added learners are lost when the program exits.
-- **Files:** src/course_waitlist/cli.py, src/course_waitlist/service.py, tests/test_enrollment.py, README.md, DESIGN.md.
+- **Files:** src/course_waitlist/cli.py, src/course_waitlist/service.py, tests/test_enrollment.py, README.md, PART_A_DESIGN.md.
+
+## File rename
+- `DESIGN.md` was renamed to `PART_A_DESIGN.md` at the owner's request (the Part B design is `PART_B_DESIGN.md`). Entries above that mention the design file use the current name. The quoted prompt "fix issue 2 in DESIGN.md" is unchanged because it was sent before the rename.
 
 ## Final test run
 - **Date:** 2026-12-05, from `d:\charles\course_waitlist`, Python 3.12.6 venv.

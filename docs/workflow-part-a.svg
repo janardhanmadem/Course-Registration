@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 600" width="1260" height="600" role="img" aria-label="Part A: registration engine, end to end">
+<title>Part A: registration engine, end to end</title>
+<style>text{font-family:Segoe UI, Helvetica, Arial, sans-serif}.flow{stroke-dasharray:7 6;animation:dash 1.1s linear infinite}@keyframes dash{to{stroke-dashoffset:-13}}@media (prefers-reduced-motion:reduce){.flow{animation:none}.hl{animation:none!important}}@keyframes h0{0%,0.00%{fill:#eef2ff}0.00%,6.66%{fill:#fde047}6.67%,100%{fill:#eef2ff}}.s0{animation:h0 13.5s linear infinite}@keyframes h1{0%,6.66%{fill:#f8fafc}6.67%,13.32%{fill:#fde047}13.33%,100%{fill:#f8fafc}}.s1{animation:h1 13.5s linear infinite}@keyframes h2{0%,13.32%{fill:#fff7ed}13.33%,19.99%{fill:#fde047}20.00%,100%{fill:#fff7ed}}.s2{animation:h2 13.5s linear infinite}@keyframes h3{0%,19.99%{fill:#fff7ed}20.00%,26.66%{fill:#fde047}26.67%,100%{fill:#fff7ed}}.s3{animation:h3 13.5s linear infinite}@keyframes h4{0%,26.66%{fill:#fff7ed}26.67%,33.32%{fill:#fde047}33.33%,100%{fill:#fff7ed}}.s4{animation:h4 13.5s linear infinite}@keyframes h5{0%,33.32%{fill:#fff7ed}33.33%,39.99%{fill:#fde047}40.00%,100%{fill:#fff7ed}}.s5{animation:h5 13.5s linear infinite}@keyframes h6{0%,39.99%{fill:#ecfdf5}40.00%,46.66%{fill:#fde047}46.67%,100%{fill:#ecfdf5}}.s6{animation:h6 13.5s linear infinite}@keyframes h7{0%,46.66%{fill:#ecfdf5}46.67%,53.32%{fill:#fde047}53.33%,100%{fill:#ecfdf5}}.s7{animation:h7 13.5s linear infinite}@keyframes h8{0%,53.32%{fill:#eef2ff}53.33%,59.99%{fill:#fde047}60.00%,100%{fill:#eef2ff}}.s8{animation:h8 13.5s linear infinite}@keyframes h9{0%,59.99%{fill:#fff7ed}60.00%,66.66%{fill:#fde047}66.67%,100%{fill:#fff7ed}}.s9{animation:h9 13.5s linear infinite}@keyframes h10{0%,66.66%{fill:#fff7ed}66.67%,73.32%{fill:#fde047}73.33%,100%{fill:#fff7ed}}.s10{animation:h10 13.5s linear infinite}@keyframes h11{0%,73.32%{fill:#f8fafc}73.33%,79.99%{fill:#fde047}80.00%,100%{fill:#f8fafc}}.s11{animation:h11 13.5s linear infinite}@keyframes h12{0%,79.99%{fill:#f8fafc}80.00%,86.66%{fill:#fde047}86.67%,100%{fill:#f8fafc}}.s12{animation:h12 13.5s linear infinite}@keyframes h13{0%,86.66%{fill:#fff7ed}86.67%,93.32%{fill:#fde047}93.33%,100%{fill:#fff7ed}}.s13{animation:h13 13.5s linear infinite}@keyframes h14{0%,93.32%{fill:#ecfdf5}93.33%,99.99%{fill:#fde047}100.00%,100%{fill:#ecfdf5}}.s14{animation:h14 13.5s linear infinite}</style>
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="1258" height="598" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="630.0" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Part A: registration engine, end to end</text>
+<text x="630.0" y="60" text-anchor="middle" font-size="13" fill="#475569">One course (CS101). Every request is validated first and state changes last, under one lock.</text>
+<path d="M210 145 L225 145" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M405 145 L420 145" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M600 145 L615 145" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M795 145 L810 145" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M990 145 L1005 145" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M315 180 L315 225" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M510 187 L510 225" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M705 187 L705 225" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M900 187 L900 225" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M1070 187 L1055 225" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M1135 187 L1160 225" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M210 415 L225 415" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M405 415 L420 415" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M600 415 L615 415" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M795 415 L810 415" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M990 415 L1005 415" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M315 457 L315 495" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M510 457 L510 495" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M900 450 L900 495" fill="none" stroke="#d97706" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M1105 457 L1108 495" fill="none" stroke="#475569" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<path d="M1105 373 L1105 352 L900 352 L900 378" fill="none" stroke="#d97706" stroke-width="2" class="flow" marker-end="url(#ah)"/>
+<rect class="s0" x="30" y="110" width="180" height="70" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="120.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Learner request</text>
+<text x="120.0" y="157.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">enroll request</text>
+<rect class="s1" x="225" y="110" width="180" height="70" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="315.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Validate input</text>
+<text x="315.0" y="157.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">non-empty text IDs</text>
+<polygon class="s2" points="510.0,103 600,145.0 510.0,187 420,145.0" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="510.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Known course</text>
+<text x="510.0" y="157.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">and learner?</text>
+<polygon class="s3" points="705.0,103 795,145.0 705.0,187 615,145.0" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="705.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Already</text>
+<text x="705.0" y="157.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">registered?</text>
+<polygon class="s4" points="900.0,103 990,145.0 900.0,187 810,145.0" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="900.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Prerequisites</text>
+<text x="900.0" y="157.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">all met?</text>
+<polygon class="s5" points="1095.0,103 1185,145.0 1095.0,187 1005,145.0" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="1095.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Seat</text>
+<text x="1095.0" y="157.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">available?</text>
+<rect x="225" y="225" width="180" height="54" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="315.0" y="256.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">INVALID_REQUEST</text>
+<rect x="420" y="225" width="180" height="54" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="510.0" y="248.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">UNKNOWN_LEARNER</text>
+<text x="510.0" y="264.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">UNKNOWN_OFFERING</text>
+<rect x="615" y="225" width="180" height="54" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="705.0" y="248.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ALREADY_ENROLLED</text>
+<text x="705.0" y="264.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">ALREADY_WAITLISTED</text>
+<rect x="810" y="225" width="180" height="54" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="900.0" y="248.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">PREREQUISITE_NOT_MET</text>
+<text x="900.0" y="264.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">names missing course</text>
+<rect class="s6" x="1005" y="225" width="100" height="54" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="1055.0" y="256.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ENROLLED</text>
+<rect class="s7" x="1115" y="225" width="130" height="54" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="1180.0" y="248.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">WAITLISTED</text>
+<text x="1180.0" y="264.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">at position n</text>
+<rect class="s8" x="30" y="380" width="180" height="70" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="120.0" y="411.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Drop request</text>
+<text x="120.0" y="427.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">learner leaves</text>
+<polygon class="s9" points="315.0,373 405,415.0 315.0,457 225,415.0" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="315.0" y="411.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Known, valid</text>
+<text x="315.0" y="427.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">learner?</text>
+<polygon class="s10" points="510.0,373 600,415.0 510.0,457 420,415.0" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="510.0" y="411.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Currently</text>
+<text x="510.0" y="427.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">enrolled?</text>
+<rect class="s11" x="615" y="380" width="180" height="70" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="705.0" y="411.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Remove enrollment</text>
+<text x="705.0" y="427.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">(a seat opens)</text>
+<rect class="s12" x="810" y="380" width="180" height="70" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="900.0" y="411.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Scan waitlist</text>
+<text x="900.0" y="427.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">earliest entry first</text>
+<polygon class="s13" points="1105.0,373 1205,415.0 1105.0,457 1005,415.0" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="1105.0" y="411.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Eligible now?</text>
+<text x="1105.0" y="427.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">rechecked now</text>
+<rect x="225" y="495" width="180" height="54" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="315.0" y="518.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">INVALID_REQUEST</text>
+<text x="315.0" y="534.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">UNKNOWN_LEARNER</text>
+<rect x="420" y="495" width="180" height="54" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="510.0" y="518.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">NOT_ENROLLED</text>
+<text x="510.0" y="534.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">repeat drop: no change</text>
+<rect x="800" y="495" width="200" height="54" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<text x="900.0" y="518.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">DROPPED_NO_ELIGIBLE_</text>
+<text x="900.0" y="534.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">WAITLIST_CANDIDATE</text>
+<rect class="s14" x="1005" y="495" width="205" height="54" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="1107.5" y="518.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">DROPPED_AND_PROMOTED</text>
+<text x="1107.5" y="534.5" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">earliest eligible learner</text>
+<text x="321" y="205" font-size="12" font-weight="700" fill="#475569">invalid</text>
+<text x="516" y="205" font-size="12" font-weight="700" fill="#475569">no</text>
+<text x="711" y="205" font-size="12" font-weight="700" fill="#475569">yes</text>
+<text x="906" y="205" font-size="12" font-weight="700" fill="#475569">no</text>
+<text x="1030" y="207" font-size="12" font-weight="700" fill="#475569">yes</text>
+<text x="1130" y="207" font-size="12" font-weight="700" fill="#475569">no</text>
+<text x="321" y="478" font-size="12" font-weight="700" fill="#475569">no</text>
+<text x="516" y="478" font-size="12" font-weight="700" fill="#475569">no</text>
+<text x="912" y="478" font-size="12" font-weight="700" fill="#475569">list used up</text>
+<text x="1112" y="478" font-size="12" font-weight="700" fill="#475569">yes</text>
+<text x="30" y="96" font-size="14" font-weight="700" fill="#4f46e5" text-anchor="start">ENROLL</text>
+<text x="30" y="306" font-size="12" font-weight="normal" fill="#b91c1c" text-anchor="start">Any rejection above changes nothing: no enrollment, waitlist or capacity change.</text>
+<text x="30" y="352" font-size="14" font-weight="700" fill="#4f46e5" text-anchor="start">DROP</text>
+<text x="930" y="346" font-size="12" font-weight="700" fill="#b45309" text-anchor="start">no: skip, keep their place, try next entry</text>
+<text x="30" y="585" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">FIFO among eligible learners: an ineligible learner is skipped but keeps their place. Drop and promotion are one atomic step.</text>
+</svg>

@@ -2,6 +2,22 @@
 
 Part B is an **optional extension**, not required by the original assessment. It is implemented in `src/course_waitlist/agent/`. Part A never imports it and its tests run without LangGraph, Groq or any credentials.
 
+## LangGraph workflow (animated)
+
+![Animated LangGraph workflow: validate_input, interpret, prepare_confirmation, confirm, run_tool, END](docs/workflow-langgraph.svg)
+
+The diagram shows the graph built in `src/course_waitlist/agent/graph.py`. The highlight follows a write request (enroll or drop); dashed arrows show direction. It is a plain SVG with CSS animation only, so it plays in a browser view of this page.
+
+| Node | What it does | Next |
+|---|---|---|
+| `validate_input` | Message guardrail (text, 1 to 500 characters) | `interpret`, or `END` if invalid |
+| `interpret` | The LLM picks one allowed intent; the intent guardrail checks it | `prepare_confirmation` for enroll/drop, `run_tool` for read-only, `END` on a bad intent or model failure |
+| `prepare_confirmation` | Creates the `action_id` and the expiry time (runs once, before the pause) | `confirm` |
+| `confirm` | Calls `interrupt()`; the graph stops and `send()` returns `PENDING_CONFIRMATION`. `resume()` continues with `Command(resume=...)` | `run_tool` only on a matching, unexpired confirm; otherwise `END` (`CANCELLED`) |
+| `run_tool` | Calls the Part A tool, then the result and claims guardrails, then builds the reply | `END` |
+
+`MemorySaver` keeps the paused state, keyed by a server-made `thread_id` tied to the learner who started the request. Nothing is written on any path that reaches `END` without passing `run_tool`.
+
 ## Responsibilities
 | Piece | Role |
 |---|---|
